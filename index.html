@@ -831,7 +831,7 @@ function cardHTML(p){
     : '<button type="button" class="btn" data-act="add" data-id="'+p.id+'">'+CARTSVG+'Adicionar ao pedido</button>';
   return '<article class="card'+(p.q<1?' soldout':'')+'"><button type="button" class="ph'+(photo?'':' nophoto')+'" data-act="info" data-id="'+p.id+'" aria-label="Ver detalhes: '+esc(tt(p))+'">'+ph+last+'</button><div class="body">'
     + (p.b?'<div class="brand">'+esc(p.b)+'</div>':'')
-    + '<h3><button type="button" class="tl" data-act="info" data-id="'+p.id+'">'+esc(tt(p))+'</button></h3>'+(DESC[p.id]&&DESC[p.id].s?'<div class="subt">'+esc(DESC[p.id].s)+'</div>':'')+(DESC[p.id]?'<button type="button" class="more" data-act="info" data-id="'+p.id+'">Ver detalhes ›</button>':'')+'<div class="price">'+brl(p.p)+'</div><div class="avail'+(p.q<1?' out':'')+'"><i></i>'+(p.q<1?'Indisponível':'Disponível')+'</div>'+ctl+'</div></article>';
+    + '<h3><button type="button" class="tl" data-act="info" data-id="'+p.id+'">'+esc(tt(p))+'</button></h3>'+(DESC[p.id]&&DESC[p.id].s?'<div class="subt">'+esc(DESC[p.id].s)+'</div>':'')+(DESC[p.id]?'<button type="button" class="more" data-act="info" data-id="'+p.id+'">Ver detalhes ›</button>':'')+(p.q<1?'':'<div class="price">'+brl(p.p)+'</div>')+'<div class="avail'+(p.q<1?' out':'')+'"><i></i>'+(p.q<1?'Indisponível':'Disponível')+'</div>'+ctl+'</div></article>';
 }
 function scopeList(){ return state.q.trim() ? PRODUCTS : inCat(state.view); }
 function filterCount(){ return state.gens.length + state.brands.length + (state.min!==null||state.max!==null ? 1 : 0); }
@@ -1122,7 +1122,7 @@ function renderInfo(){
     : '<button type="button" class="btn block" data-act="add">Adicionar ao pedido</button>';
   $('pdSheet').innerHTML = '<header><h2 id="pdTitle">'+esc(p.b||CAT_LABEL[p.c])+'</h2><button class="x" type="button" data-act="close" aria-label="Fechar">✕</button></header>'
     + img + '<div class="pdinfo"><h3>'+esc(tt(p))+'</h3>'+(d.s?'<div class="subt">'+esc(d.s)+'</div>':'')+(d.d?'<p>'+esc(d.d)+'</p>':'')+feats
-    + '<div class="pdrow"><span class="price">'+brl(p.p)+'</span><span class="stock">'+stock+'</span></div>'+ctl+'</div>';
+    + '<div class="pdrow">'+(p.q<1?'':'<span class="price">'+brl(p.p)+'</span>')+'<span class="stock">'+stock+'</span></div>'+ctl+'</div>';
 }
 function openInfo(id){ infoId = id; renderInfo(); $('pdOverlay').hidden = false; document.body.style.overflow = 'hidden'; var x = $('pdSheet').querySelector('[data-act="close"]'); if(x) x.focus(); }
 function closeInfo(){ $('pdOverlay').hidden = true; infoId = null; if($('overlay').hidden) document.body.style.overflow = ''; }
